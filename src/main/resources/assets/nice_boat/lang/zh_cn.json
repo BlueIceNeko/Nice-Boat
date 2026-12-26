@@ -1,0 +1,11 @@
+{
+  "key.nice_boat.config": "打开 好船：重织 配置屏幕",
+  "title.nice_boat.config": "配置 好船：重织",
+  "category.nice_boat.behaviors": "行为",
+  "option.nice_boat.enable": "启用Mod",
+  "option.nice_boat.unbind": "解绑玩家偏航",
+  "category.nice_boat.parameters": "参数",
+  "option.nice_boat.speed_coefficient": "额外速度系数",
+  "option.nice_boat.step_length": "转动步长",
+  "option.nice_boat.yaw_max": "最大相对偏航"
+}
