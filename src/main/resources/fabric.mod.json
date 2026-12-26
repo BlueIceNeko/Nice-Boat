@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "nice_boat",
+  "version": "${version}",
+  "name": "Nice Boat: Refabricated",
+  "description": "Make boat easier to control.\nMIT copyright statement can be found in the initializing log of this mod.",
+  "authors": [
+    "BlueIceNeko",
+    "derumin"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/user/BlueIceNeko"
+  },
+  "license": "GNU General Public License version 3 (GPLv3)",
+  "icon": "assets/nice_boat/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "top.blueicemiaow.niceboat.NiceBoat"
+    ],
+    "modmenu": [
+      "top.blueicemiaow.niceboat.tools.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "nice_boat.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  },
+  "recommends": {
+    "cloth-config2": "*",
+    "modmenu": "*"
+  }
+}

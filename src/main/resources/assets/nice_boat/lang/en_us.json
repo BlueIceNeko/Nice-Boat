@@ -1,0 +1,11 @@
+{
+  "key.nice_boat.config": "Open Nice Boat: Refabricated config screen",
+  "title.nice_boat.config": "Config Nice Boat: Refabricated",
+  "category.nice_boat.behaviors": "Behaviors",
+  "option.nice_boat.enable": "Enable Mod",
+  "option.nice_boat.unbind": "Unbind player yaw",
+  "category.nice_boat.parameters": "Parameters",
+  "option.nice_boat.speed_coefficient": "Extra speed coefficient",
+  "option.nice_boat.step_length": "Rotation step length",
+  "option.nice_boat.yaw_max": "Max relative yaw"
+}
