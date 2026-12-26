@@ -1,16 +1,10 @@
 package top.blueicemiaow.niceboat.tools;
 
-import com.google.gson.Gson;
-import com.mojang.blaze3d.platform.InputConstants;
+import com.google.gson.JsonSyntaxException;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.sdl.SDLKeycode;
 import top.blueicemiaow.niceboat.NiceBoat;
 import top.blueicemiaow.niceboat.api.Config;
 
@@ -20,12 +14,14 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class ConfigHelper {
-    public static final String CREATE_FATAL = "Unable to create config file!";
-    public static final String READ_FATAL = "Unable to read config file!";
-    public static final String WRITE_FATAL = "Unable to write config file!";
+    public static final String READ_ERROR = "Unable to read config file!";
+    public static final String PARSE_ERROR = "Unable to parse config file!";
+    public static final String CREATE_ERROR = "Unable to create config file!";
+    public static final String WRITE_ERROR = "Unable to write config file!";
 
-    public static final String config = "config/%s.json".formatted(NiceBoat.MODID);
-    public static final String key = "key.%s.config".formatted(NiceBoat.MODID);
+    public static final Path DIR = Paths.get("config");
+    public static final Path FILE = DIR.resolve(NiceBoat.MODID + ".json");
+
     public static final String title = "title.%s.config".formatted(NiceBoat.MODID);
     public static final String behaviors = "category.%s.behaviors".formatted(NiceBoat.MODID);
     public static final String parameters = "category.%s.parameters".formatted(NiceBoat.MODID);
@@ -86,78 +82,44 @@ public class ConfigHelper {
         NiceBoat.config.setParameter(parameter, value);
     }
 
-    public static void read() {
-        Path path = Paths.get("config");
-        if (!Files.exists(path)) {
-            try {
-                Files.createDirectory(path);
-            } catch (IOException e) {
-                NiceBoat.LOGGER.fatal(CREATE_FATAL);
-                e.printStackTrace();
-                throw new RuntimeException(CREATE_FATAL);
-            }
+    public static Config read() {
+        Config config;
+        try {
+            config = NiceBoat.GSON.fromJson(Files.readString(FILE), Config.class);
+        } catch (IOException e) {
+            NiceBoat.LOGGER.error(READ_ERROR);
+            e.printStackTrace();
+            config = new Config(Config.defaultConfig);
+        } catch (JsonSyntaxException e) {
+            NiceBoat.LOGGER.error(PARSE_ERROR);
+            e.printStackTrace();
+            config = new Config(Config.defaultConfig);
         }
-        Path file = Paths.get(config);
-        Gson gson = new Gson();
-        String json;
-        if (Files.exists(file)) {
-            try {
-                json = Files.readString(file);
-            } catch (IOException e) {
-                NiceBoat.LOGGER.fatal(READ_FATAL);
-                e.printStackTrace();
-                throw new RuntimeException(READ_FATAL);
-            }
-            NiceBoat.config = gson.fromJson(json, Config.class);
-        } else {
-            try {
-                Files.createFile(file);
-            } catch (IOException e) {
-                NiceBoat.LOGGER.fatal(CREATE_FATAL);
-                e.printStackTrace();
-                throw new RuntimeException(CREATE_FATAL);
-            }
-            NiceBoat.config = Config.defaultConfig;
-            json = gson.toJson(Config.defaultConfig);
-            try {
-                Files.writeString(file, json);
-            } catch (IOException e) {
-                NiceBoat.LOGGER.fatal(WRITE_FATAL);
-                e.printStackTrace();
-                throw new RuntimeException(WRITE_FATAL);
-            }
-        }
+        return NiceBoat.config = config;
     }
 
     public static void write() {
-        Path path = Paths.get("config");
-        if (!Files.exists(path)) {
-            try {
-                Files.createDirectory(path);
-            } catch (IOException e) {
-                NiceBoat.LOGGER.fatal(CREATE_FATAL);
-                e.printStackTrace();
-                throw new RuntimeException(CREATE_FATAL);
-            }
-        }
-        Path file = Paths.get(config);
-        if (!Files.exists(file)) {
-            try {
-                Files.createFile(file);
-            } catch (IOException e) {
-                NiceBoat.LOGGER.fatal(CREATE_FATAL);
-                e.printStackTrace();
-                throw new RuntimeException(CREATE_FATAL);
-            }
-        }
-        Gson gson = new Gson();
-        String json = gson.toJson(NiceBoat.config);
         try {
-            Files.writeString(file, json);
+            Files.createDirectories(DIR);
         } catch (IOException e) {
-            NiceBoat.LOGGER.fatal(WRITE_FATAL);
+            NiceBoat.LOGGER.error(CREATE_ERROR);
             e.printStackTrace();
-            throw new RuntimeException(WRITE_FATAL);
+            return;
+        }
+        if (!Files.exists(FILE)) {
+            try {
+                Files.createFile(FILE);
+            } catch (IOException e) {
+                NiceBoat.LOGGER.error(CREATE_ERROR);
+                e.printStackTrace();
+                return;
+            }
+        }
+        try {
+            Files.writeString(FILE, NiceBoat.GSON.toJson(NiceBoat.config));
+        } catch (IOException e) {
+            NiceBoat.LOGGER.error(WRITE_ERROR);
+            e.printStackTrace();
         }
     }
 }

@@ -1,10 +1,11 @@
 package top.blueicemiaow.niceboat;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import org.apache.logging.log4j.LogManager;
@@ -16,6 +17,7 @@ public class NiceBoat implements ClientModInitializer {
     public static final Logger LOGGER = LogManager.getLogger();
     public static final String MODID = "nice_boat";
     public static final String PREFIX = "Nice Boat Refabricated: Config loaded";
+    public static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     public static Config config = null;
     public static final KeyMapping keyMapping = KeyMappingHelper.registerKeyMapping(new KeyMapping(

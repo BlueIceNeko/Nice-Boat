@@ -5,11 +5,15 @@ import java.util.Map;
 
 public class Config {
     public Config(
-            HashMap<String, Boolean> behaviors,
-            HashMap<String, Double> parameters
+            Map<String, Boolean> behaviors,
+            Map<String, Double> parameters
     ) {
-        this.behaviors = behaviors;
-        this.parameters = parameters;
+        this.behaviors = new HashMap<>(behaviors);
+        this.parameters = new HashMap<>(parameters);
+    }
+
+    public Config(Config config) {
+        this(config.behaviors, config.parameters);
     }
 
     public static final String enable = "enable";
@@ -19,15 +23,15 @@ public class Config {
     public static final String yaw_max = "yaw_max";
 
     public static final Config defaultConfig = new Config(
-            new HashMap<>(Map.ofEntries(
+            Map.ofEntries(
                     Map.entry(enable, true),
                     Map.entry(unbind, true)
-            )),
-            new HashMap<>(Map.ofEntries(
+            ),
+            Map.ofEntries(
                     Map.entry(speed_coefficient, 0.1D),
                     Map.entry(step_length, 0.01D),
                     Map.entry(yaw_max, 45D)
-            ))
+            )
     );
 
     public HashMap<String, Boolean> behaviors;
